@@ -1,0 +1,69 @@
+site_id,site_name,country,city,site_type,activation_date,target_enrollment,status
+S001,Marina Research Centre,India,Chennai,Hospital,2025-01-15,120,Active
+S002,Riverside Clinical Unit,Germany,Berlin,Clinic,2025-02-03,90,Active
+S003,Apollo Clinical Research Centre,USA,Boston,Research Centre,2023-03-14,142,Active
+S004,Lotus General Hospital,UK,London,Hospital,2024-11-13,93,Active
+S005,Cedar Clinic,Brazil,Sao Paulo,Clinic,2026-05-04,36,Active
+S006,Horizon Clinic,Spain,Madrid,Clinic,2026-04-19,43,Active
+S007,Meridian Care Clinic,Poland,Warsaw,Clinic,2025-02-22,70,Active
+S008,Sunrise General Hospital,Japan,Tokyo,Hospital,2024-05-02,96,Active
+S009,Evergreen General Hospital,India,Hyderabad,Hospital,2023-06-06,123,Closed
+S010,Silverline Research Centre,Germany,Munich,Research Centre,2023-04-05,112,Active
+S011,Harmony Care Clinic,USA,Chicago,Clinic,2023-01-05,155,Active
+S012,Pinnacle Medical Centre,UK,Manchester,Hospital,2025-12-05,47,Active
+S013,Orchid Health Clinic,Brazil,Rio de Janeiro,Clinic,2023-12-28,115,Active
+S014,Beacon Health Clinic,Spain,Barcelona,Clinic,2023-02-10,152,Active
+S015,Summit Hospital,Poland,Krakow,Hospital,2025-04-09,77,Active
+S016,Willow Health Clinic,Japan,Osaka,Clinic,2024-09-27,100,Active
+S017,Crescent Research Centre,India,Bengaluru,Research Centre,2024-06-14,97,Active
+S018,Aurora General Hospital,Germany,Hamburg,Hospital,2025-09-03,55,Active
+S019,Maple Health Clinic,USA,Houston,Clinic,2024-01-19,111,Active
+S020,Sterling General Hospital,UK,Leeds,Hospital,2025-01-27,60,Active
+S021,Vista Care Clinic,Brazil,Curitiba,Clinic,2023-11-16,92,Active
+S022,Lakeside Research Centre,Spain,Valencia,Research Centre,2024-02-08,88,Active
+S023,Oakridge Care Clinic,Poland,Gdansk,Clinic,2026-02-16,39,Closed
+S024,Bluebell Hospital,Japan,Kyoto,Hospital,2023-08-13,133,Active
+S025,Northstar Research Centre,India,Kochi,Research Centre,2024-07-11,83,Active
+S026,Greenfield Clinic,Germany,Cologne,Clinic,2024-08-26,88,Active
+S027,Riverstone Clinic,USA,Seattle,Clinic,2025-06-09,80,Active
+S028,Magnolia Care Clinic,UK,Bristol,Clinic,2026-01-04,45,Active
+S029,Unity Hospital,Brazil,Recife,Hospital,2023-07-04,142,Active
+S030,Heritage Research Institute,Spain,Seville,Research Centre,2023-09-19,106,Active
+S031,Zenith Research Centre,Poland,Wroclaw,Research Centre,2024-03-27,103,Closed
+S032,Primrose Care Clinic,Japan,Nagoya,Clinic,2024-04-04,89,Closed
+S033,Falcon Hospital,India,Thiruvananthapuram,Hospital,2025-05-28,66,Active
+S034,Coral General Hospital,Germany,Frankfurt,Hospital,2023-05-02,150,Active
+S035,Juniper Clinic,USA,Denver,Clinic,2023-10-16,89,Active
+S036,Keystone Care Clinic,UK,Glasgow,Clinic,2026-03-24,45,Active
+S037,Trinity Hospital,Brazil,Salvador,Hospital,2024-10-27,91,Active
+S038,Amber Clinic,Spain,Bilbao,Clinic,2024-12-27,75,Active
+S039,Solace Care Clinic,Poland,Poznan,Clinic,2025-08-18,48,Active
+S040,Banyan Research Institute,Japan,Sapporo,Research Centre,2025-11-08,54,Closed
+S005,Cedar Clinic,Brazil,Sao Paulo,Clinic,2026-05-04,36,Active
+S012,Pinnacle Medical Centre,UK,Manchester,Hospital,2025-12-05,47,Active
+S020,Sterling General Hospital,UK,Leeds,Hospital,2025-01-27,60,Active
+S028,Magnolia Care Clinic,UK,Bristol,Clinic,2026-01-04,45,Active
+S041,Kaveri Hospital,India,,Hospital,2024-03-10,80,Active
+S042,Elbe Clinic,Germany,,Hospital,2024-03-10,80,Active
+S043,Thames Medical Centre,UK,,Hospital,2024-03-10,80,Active
+S044,Sakura Hospital,Japan,,Hospital,2024-03-10,80,Active
+S045,Godavari Medical Centre,India,Hyderabad,Hospital,2024-03-10,-40,Active
+S046,Lone Star Hospital,USA,Austin,Hospital,2024-03-10,-5,Active
+S047,Vistula Hospital,Poland,Lodz,Hospital,2024-03-10,-120,Active
+S048,Alhambra Medical Centre,Spain,Granada,Hospital,2024-03-10,-75,Active
+S049,Periyar Hospital,India,Kochi,Hospital,2025-13-40,80,Active
+S050,Amazonia Hospital,Brazil,Manaus,Hospital,2025-02-30,80,Active
+S051,Pennine Hospital,UK,Sheffield,Hospital,2024-00-15,80,Active
+S052,Cascade Medical Centre,USA,Portland,Hospital,2024-11-31,80,Active
+S053,Nilgiri Hospital,India,Chennai,Hospital,2024-03-10,80,On Hold
+S054,Rhine Medical Centre,Germany,Bonn,Hospital,2024-03-10,80,Not Enrolled
+S055,Iberia Hospital,Spain,Malaga,Hospital,2024-03-10,80,Pending
+S056,Fuji Medical Centre,Japan,Kobe,Hospital,2024-03-10,80,Suspended
+S057,Dr. Menon Associates,India,Bengaluru,Private Practice,2024-03-10,80,Active
+S058,Dr. Weber Practice,Germany,Stuttgart,Private Practice,2024-03-10,80,Active
+S059,Parkview Physicians,USA,Phoenix,Private Practice,2024-03-10,80,Active
+S060,Dr. Silva Practice,Brazil,Fortaleza,Private Practice,2024-03-10,80,Active
+S061,Table Bay Hospital,South Africa,Cape Town,Hospital,2024-03-10,80,Active
+S062,Ubuntu Medical Centre,South Africa,Johannesburg,Hospital,2024-03-10,80,Active
+S063,Han River Hospital,Korea,Seoul,Hospital,2024-03-10,80,Active
+S064,Haeundae Medical Centre,Korea,Busan,Hospital,2024-03-10,80,Active
