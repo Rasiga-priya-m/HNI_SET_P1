@@ -16,3 +16,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+#vs code settings
+.vscode/
