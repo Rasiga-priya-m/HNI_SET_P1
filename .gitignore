@@ -1,0 +1,18 @@
+# Virtual environments
+.venv/
+.venv-app/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Pytest and Ruff cache
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
