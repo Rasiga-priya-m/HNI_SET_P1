@@ -1,0 +1,10 @@
+COUNTRIES = ["India", "Germany", "USA", "UK", "Brazil", "Spain", "Poland", "Japan"]
+SITE_TYPES = ["Hospital", "Clinic", "Research Centre"]
+STATUSES = ["Active", "Closed"]
+ACTION_TYPES = ["Patient Outreach", "CRA Visit", "Site Training"]
+ACTIVATION_RANGE = ("2025-01-01", "2026-06-30")
+TARGET_RANGE, COST_RANGE, DURATION_RANGE = (20, 300), (500, 5000), (1, 30)
+LAST_MONTH = "2026-10"
+COUNT_COLS = ["screened", "screen_failures", "enrolled", "dropouts"]
+REWARD_PER_SUBJECT = 5000
+PACE_CAP, PACE_BEHIND, PACE_ON_TRACK, TREND_BAND = 3.0, 0.8, 1.0, 0.10
