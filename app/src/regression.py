@@ -103,8 +103,10 @@ def predict_next(model, rows, planned_end_date):
             "cumulative_enrolled", "remaining_to_target"]
     out = rows[cols].copy()
     if out.empty:
-        return out.assign(predicted_next_month=[], months_left=[], status=[])
+        return out.assign(predicted_next_month=[], projected_months=[], months_left=[], status=[])   # added projected_months=[]
     out["predicted_next_month"] = np.clip(model.predict(rows[FEATURES]), 0, None).round(2)
+    out["projected_months"] = [projected_months(r, p) for r, p in                                     # added these two lines
+                               zip(out["remaining_to_target"], out["predicted_next_month"])]
     out["months_left"] = [months_between(m, planned_end_date) for m in out["month"]]
     out["status"] = [site_status(r, p, m) for r, p, m in
                      zip(out["remaining_to_target"], out["predicted_next_month"], out["months_left"])]
@@ -121,3 +123,24 @@ def split_target_met(predictions):
  
 def filter_status(predictions, status):
     return predictions if status == "All" else predictions[predictions["status"] == status]
+
+def next_month(month):
+    y, m = int(month[:4]), int(month[5:7])
+    return f"{y + (m == 12)}-{m % 12 + 1:02d}"
+ 
+ 
+def site_series(model, features, site_id):
+    """Actual enrollment by month, and the model's prediction for each month (made from the month before)."""
+    rows = features[features["site_id"] == site_id].sort_values("month")
+    usable = rows.dropna(subset=NUMERIC)
+    predicted = pd.Series(
+        np.clip(model.predict(usable[FEATURES]), 0, None) if len(usable) else [],
+        index=usable["month"].map(next_month), dtype=float)
+    actual = rows.set_index("month")["enrolled"].astype(float)
+    return pd.DataFrame({"actual": actual, "predicted": predicted}).sort_index()
+
+def projected_months(remaining, predicted):
+    """Months to reach the target at the predicted pace (0 if already met, missing if no enrollment is predicted)."""
+    if remaining <= 0:
+        return 0.0
+    return round(remaining / predicted, 1) if predicted > 0 else np.nan 

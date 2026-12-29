@@ -84,3 +84,13 @@ def evaluate_policies(transitions, policy, seed=SEED):
                      "avg_reward": transitions.loc[hit, "reward"].mean() if hit.any() else np.nan,
                      "matched_rows": int(hit.sum())})
     return pd.DataFrame(rows)
+
+def add_recommendation(df, policy):
+    """Add the recommended action (and whether the policy is confident) for each row's state_id."""
+    action = {int(s): ACTIONS[int(a)] for s, a in zip(policy["state_id"], policy["action_id"])}
+    sure = {int(s): bool(c) for s, c in zip(policy["state_id"], policy["confident"])}
+    known = df["state_id"].notna()
+    out = df.copy()
+    out["recommended_action"] = [action[int(s)] if k else None for s, k in zip(out["state_id"], known)]
+    out["confident"] = [sure[int(s)] if k else None for s, k in zip(out["state_id"], known)]
+    return out
