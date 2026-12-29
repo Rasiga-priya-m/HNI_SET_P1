@@ -1,15 +1,15 @@
-
 import sys
 from pathlib import Path
  
 import pytest
-from pyspark.sql import SparkSession
  
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "databricks"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "databricks"), str(ROOT / "app")]
  
  
 @pytest.fixture(scope="session")
 def spark():
+    from pyspark.sql import SparkSession
     try:
         from databricks.connect import DatabricksSession          # VS Code with Databricks Connect
         yield DatabricksSession.builder.getOrCreate()
@@ -24,4 +24,3 @@ def spark():
          .config("spark.sql.shuffle.partitions", "1").config("spark.ui.enabled", "false").getOrCreate())
     yield s
     s.stop()
- 

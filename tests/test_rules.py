@@ -35,7 +35,7 @@ SITES = ("site_id string, site_name string, city string, country string, site_ty
          "activation_date string, target_enrollment string, status string")
  
 GOOD_SITE = dict(site_id="S001", site_name="Alpha", city="Pune", country="India",
-                 site_type="Hospital", activation_date="2025-03-01",
+                 site_type="Hospital", activation_date="2026-06-30",
                  target_enrollment="100", status="Active")
  
 mk = lambda spark, ddl, *rows: spark.createDataFrame(list(rows), ddl)
@@ -92,11 +92,11 @@ def test_valid_plus_rejected_equals_input(spark):                    # reconcili
 
  # ---------- Enrollment (E-01 to E-07) ----------
 ENR = "site_id string, month string, screened string, screen_failures string, enrolled string, dropouts string"
-GOOD_ENR = dict(site_id="S001", month="2025-04", screened="10", screen_failures="2", enrolled="5", dropouts="1")
+GOOD_ENR = dict(site_id="S001", month="2026-07", screened="10", screen_failures="2", enrolled="5", dropouts="1")
  
  
 @pytest.fixture
-def valid_sites(spark):                         # S001 activated in 2025-03
+def valid_sites(spark):                         # S001 activated in 2026-07
     return mk(spark, SITES, GOOD_SITE)
  
  
@@ -107,10 +107,10 @@ def test_good_enrollment_passes(spark, valid_sites):
  
 @pytest.mark.parametrize("rule, change", [
     ("E-01", dict(site_id="S999")),             # site not in valid sites
-    ("E-02", dict(month="2025-13")),            # not a real month
+    ("E-02", dict(month="2026-13")),            # not a real month
     ("E-04", dict(dropouts="2.5")),             # not a whole number
     ("E-05", dict(screened="3")),               # 2 failures + 5 enrolled > 3 screened (TC-03)
-    ("E-06", dict(month="2025-02")),            # before the activation month
+    ("E-06", dict(month="2026-05")),            # before the activation month
     ("E-06", dict(month="2026-11")),            # after the last month
 ])
 def test_enrollment_rule_rejects(spark, valid_sites, rule, change):
@@ -120,7 +120,7 @@ def test_enrollment_rule_rejects(spark, valid_sites, rule, change):
  
  
 def test_activation_month_itself_is_allowed(spark, valid_sites):
-    valid, _ = validate_enrollment(mk(spark, ENR, {**GOOD_ENR, "month": "2025-03"}), valid_sites)
+    valid, _ = validate_enrollment(mk(spark, ENR, {**GOOD_ENR, "month": "2026-07"}), valid_sites)
     assert valid.count() == 1
  
  
@@ -138,18 +138,18 @@ def test_enrollment_valid_plus_rejected_equals_input(spark, valid_sites):
  
  
 def test_fill_gaps_adds_zero_row(spark, valid_sites):                # E-07
-    rows = [{**GOOD_ENR, "month": "2025-03"}, {**GOOD_ENR, "month": "2025-05"}]
+    rows = [{**GOOD_ENR, "month": "2026-06"}, {**GOOD_ENR, "month": "2026-08"}]
     valid, _ = validate_enrollment(mk(spark, ENR, *rows), valid_sites)
     out = {r["month"]: r for r in fill_gaps(valid).collect()}
-    assert sorted(out) == ["2025-03", "2025-04", "2025-05"]
-    assert out["2025-04"]["is_gap_filled"] is True
-    assert out["2025-04"]["enrolled"] == 0 and out["2025-04"]["screened"] == 0
-    assert out["2025-03"]["is_gap_filled"] is False
+    assert sorted(out) == ["2026-06", "2026-07", "2026-08"]
+    assert out["2026-07"]["is_gap_filled"] is True
+    assert out["2026-07"]["enrolled"] == 0 and out["2026-07"]["screened"] == 0
+    assert out["2026-06"]["is_gap_filled"] is False
 
  
 # ---------- Interventions (I-01 to I-07) ----------
 INTV = "intervention_id string, site_id string, month string, action_type string, cost_usd string, duration_days string"
-GOOD_INT = dict(intervention_id="I0001", site_id="S001", month="2025-04",
+GOOD_INT = dict(intervention_id="I0001", site_id="S001", month="2026-07",
                 action_type="Patient Outreach", cost_usd="1500", duration_days="10")
  
  
@@ -164,8 +164,8 @@ def test_good_intervention_passes(spark, valid_sites):
     ("I-03", dict(action_type="Phone Call")),           # not an allowed action
     ("I-04", dict(cost_usd="100")),                     # below 500
     ("I-05", dict(duration_days="31")),                 # above 30
-    ("I-06", dict(month="2025-02")),                    # before the activation month
-    ("I-06", dict(month="2025-13")),                    # not a real month
+    ("I-06", dict(month="2026-05")),                    # before the activation month
+    ("I-06", dict(month="2026-13")),                    # not a real month
 ])
 def test_intervention_rule_rejects(spark, valid_sites, rule, change):
     valid, q = validate_interventions(mk(spark, INTV, {**GOOD_INT, **change}), valid_sites)
@@ -174,12 +174,12 @@ def test_intervention_rule_rejects(spark, valid_sites, rule, change):
  
  
 def test_intervention_in_activation_month_is_allowed(spark, valid_sites):
-    valid, _ = validate_interventions(mk(spark, INTV, {**GOOD_INT, "month": "2025-03"}), valid_sites)
+    valid, _ = validate_interventions(mk(spark, INTV, {**GOOD_INT, "month": "2026-07"}), valid_sites)
     assert valid.count() == 1
  
  
 def test_duplicate_intervention_id_keeps_first(spark, valid_sites):             # I-01
-    second = {**GOOD_INT, "month": "2025-05"}
+    second = {**GOOD_INT, "month": "2026-08"}
     valid, q = validate_interventions(mk(spark, INTV, GOOD_INT, second), valid_sites)
     assert valid.count() == 1 and rules_of(q) == {"I-01"}
  
@@ -198,7 +198,7 @@ def test_valid_interventions_have_integer_columns(spark, valid_sites):
  
  
 def test_intervention_valid_plus_rejected_equals_input(spark, valid_sites):
-    rows = [GOOD_INT, {**GOOD_INT, "intervention_id": "X1", "month": "2025-05"},
+    rows = [GOOD_INT, {**GOOD_INT, "intervention_id": "X1", "month": "2026-08"},
             {**GOOD_INT, "intervention_id": "I0002"}]
     valid, q = validate_interventions(mk(spark, INTV, *rows), valid_sites)
     assert valid.count() + q.count() == len(rows)

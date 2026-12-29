@@ -1,0 +1,11 @@
+site_id,month,enrolled,lag_1,rolling_avg_3,remaining_to_target,state_id,pace_bucket,trend_bucket,planned_end_date
+S001,2025-11,2,3,2.67,80,0,Behind,Falling,2027-06-30
+S001,2025-09,3,3,2.67,85,1,Behind,Flat,2027-06-30
+S001,2026-01,5,2,3.00,73,2,Behind,Rising,2027-06-30
+S002,2025-09,2,3,2.67,68,3,Borderline,Falling,2027-06-30
+S002,2026-09,4,4,3.67,37,4,Borderline,Flat,2027-06-30
+S001,2025-02,4,3,3.50,113,5,Borderline,Rising,2027-06-30
+S001,2025-04,4,5,4.33,104,6,OnTrack,Falling,2027-06-30
+S002,2025-08,3,3,4.00,70,7,OnTrack,Flat,2027-06-30
+S001,2025-03,5,4,4.00,108,8,OnTrack,Rising,2027-06-30
+S001,2026-02,3,5,3.33,70,0,Behind,Falling,2027-06-30
