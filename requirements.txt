@@ -1,5 +1,10 @@
 pyspark==3.5.*
 pandas
+numpy
 pyarrow
 pytest
 ruff
+streamlit
+plotly
+azure-storage-blob
+scikit-learn
